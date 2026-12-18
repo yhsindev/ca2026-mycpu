@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "N26141761",
+ "email": "109301091@g.nccu.edu.tw",
+ "head": "860c3bd9e71631d221c0d879f2bfec15c849ee65",
+ "base": "8f5357d9ad055d48444403944b1f2002c99e1a0e",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "97d6ee3c20c00fc30f64d6722cf02f56d1fb823998c51a91bdb9047d04ac4e27",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 265,
+   "exercise": "3.1",
+   "quote": "    CsrOp.Rs.asUInt -> (rdata | operand),",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For a CSRRS instruction with rdata = 0x05 and operand = 0x02, wdata is 0x05 | 0x02 = 0x07.\nCsrSpec checks CSR read and write operations. If this line is wrong, the CSR may not set the requested bits or preserve its existing bits, causiong the expected value check to fail."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 203,
+   "exercise": "3.10",
+   "quote": "  }.elsewhen(fetched && sys.wfi && !csr.io.irq.wake && !wfi_waiting) {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This condition detects the first waiting cycle of a WFI instruction when no enabled interrupt is pending. It sets wfi_waiting to true and saves the current mip in wfi_mip at the clock edge. These values take effect in the next cycle.\nThe take_interrupt signal reads wfi_waiting, and record.mip uses it to select the saved wfi_mip."
+  }
+ ],
+ "answered_at": "2026-12-19T02:37:56+0800"
+}
