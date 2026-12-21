@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26141761",
+ "email": "109301091@g.nccu.edu.tw",
+ "head": "3d2f4d934c724ec1971d6e17005a886a1de6c023",
+ "base": "333e41ecfc7917e85256a45025f2960a77dbe65c",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "8022a0f74fcd723fbd76342d0df51ed2f12bf1d84388799b459dc623584ada77",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 391,
+   "exercise": "4.6",
+   "quote": "    mem_waiting := false.B",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When mem_free is true and mem_waiting is true, this line clears mem_waiting to false. If it is not cleared, the CPU cannot accept pending interrupts, which could cause the t3mi-wfi test to fail."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+   "line": 65,
+   "exercise": "4.1",
+   "quote": "      r.bubble := flushEvent",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line records the reason for the bubble as a flush. Its value is stored at the next clock edge and matters when the bubble reaches MEM. The status.flush_bubble signal uses it to count HPM event 5."
+  }
+ ],
+ "answered_at": "2026-12-21T16:53:48+0800"
+}
