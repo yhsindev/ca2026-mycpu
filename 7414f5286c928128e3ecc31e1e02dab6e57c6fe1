@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26141761",
+ "email": "109301091@g.nccu.edu.tw",
+ "head": "7414f5286c928128e3ecc31e1e02dab6e57c6fe1",
+ "base": "3d2f4d934c724ec1971d6e17005a886a1de6c023",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "d69aac13d9d2b098b29a85b6c70fd87e2cbb8bc4db68f78f269c0efa37cc63aa",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+   "line": 70,
+   "exercise": "5.4",
+   "quote": "    io.r.bits.data := Mux(fresh, io.data, kept)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "It fresh is false and kept is 4, the Mux outputs 4 even when io.data is no longer valid. Axi4LiteRamSpec would fail its synchronous read test with wait states because the returned data could be incorrect."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 115,
+   "exercise": "5.1",
+   "quote": "  io.axi.w.valid  := live && (start_write || w_wait)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "WVALID is asserted when a new write starts or when previous write data is still pending. If WREADY is low, w_wait records the unfinished handshake and keeps WVALID high in the following cycle."
+  }
+ ],
+ "answered_at": "2026-12-23T17:25:48+0800"
+}
