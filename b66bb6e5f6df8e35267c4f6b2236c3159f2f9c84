@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26141761",
+ "email": "109301091@g.nccu.edu.tw",
+ "head": "b66bb6e5f6df8e35267c4f6b2236c3159f2f9c84",
+ "base": "7414f5286c928128e3ecc31e1e02dab6e57c6fe1",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "e58b38a2c40ff25440c926f1b8ddaeaefa449437ada13f5d694a9981a952c054",
+ "questions": [
+  {
+   "file": "software/programs/quiz-nn/routines.S",
+   "line": 89,
+   "exercise": null,
+   "quote": "    neg     t1, t1              # make b positive: flip both signs",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "It reads t1 and writes t1. Let the sign of t1 be opposite. t1 is a temporary register, so I can change it without saving it. I must keep s0-s11 and sp the same, and this routine does not use them. When b is negtive, bgez doesn't jump to mul16_start, so this line makes t1 positive, and the next line also negates a0 so that the product remains the same."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 17,
+   "exercise": null,
+   "quote": "    slli      a2, a2, 7         # rd",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "It reads a2 and writes a2 (a2 = a2 << 7). a2 holds rd, and this moves it to bits 11:7\nof the instruction word. Later, or a0, a0, a2 merges it into a0. a2 is an argument\nregister, so I can change it without saving it. The routine must keep s0-s11 and sp\nthe same, and quiz_mk_i does not use them. The result is returned in a0."
+  }
+ ],
+ "answered_at": "2026-12-24T17:55:44+0800"
+}
